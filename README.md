@@ -46,14 +46,14 @@ The organizer harness is the only external tool needed; it is not part of this r
 
 ```sh
 # from a checkout of this repository at the judged commit
-git clone https://github.com/RafalW3bCraft/dark-factory-exposure.git account-desk
-git -C account-desk rev-parse HEAD        # compare with the recorded judged commit
+git clone https://github.com/RafalW3bCraft/dark-factory-exposure.git exposure
+git -C exposure rev-parse HEAD        # compare with the recorded judged commit
 
 # offline layout/gate check
-python -m harness check account-desk --track exposure
+python -m harness check exposure --track exposure
 
 # build and test every folder, exactly as judged (isolated network, no outbound)
-python -m harness run --track exposure --repo account-desk --all --mode isolated
+python -m harness run --track exposure --repo exposure --all --mode isolated
 ```
 
 `harness run --stage N` builds `stage-N/` and runs every earlier stage's suite against it, then
