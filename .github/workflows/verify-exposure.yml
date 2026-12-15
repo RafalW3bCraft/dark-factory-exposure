@@ -1,0 +1,62 @@
+name: Verify Exposure 6146385
+on:
+  push:
+    branches: [hackathon/dark-factory-2026]
+    paths: [.github/workflows/verify-exposure.yml]
+permissions: {}
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        review: [baseline, reproducibility, browser-regression, judge-rehearsal]
+    steps:
+      - name: Rebuild the frozen candidate offline and run all four isolated suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=6146385e70860776466c95078fbf7eec2acd76d3
+          kit_revision=4c874963df9ac43f06327dd9367e254a2c697dd1
+          git clone --quiet --single-branch --branch hackathon/dark-factory-2026 https://github.com/RafalW3bCraft/dark-factory-exposure.git exposure
+          git -C exposure merge-base --is-ancestor "$revision" HEAD
+          git -C exposure checkout --quiet --detach "$revision"
+          test "$(git -C exposure rev-parse HEAD)" = "$revision"
+          git -C exposure diff --exit-code --quiet 8759656191049df8e66d55939e7e7f5bb3a737e4 HEAD -- stage-{1..4} mandates room.json usage.json
+          git clone --quiet https://github.com/band-ai/starfield-buildathon-2026.git kit
+          git -C kit checkout --quiet --detach "$kit_revision"
+          echo "Verifying $revision with $kit_revision"
+          python3 -m venv env
+          source env/bin/activate
+          python -m pip install --quiet -r kit/harness/requirements.txt
+          docker pull python:3.12-slim
+          for stage in 1 2 3 4; do
+            docker build --quiet --network=none --no-cache -t "exposure-check:$stage" "exposure/stage-$stage"
+            container=$(docker run --detach --network none -e PORT=8080 "exposure-check:$stage")
+            docker exec "$container" python -c 'import json,time,urllib.request
+          for attempt in range(30):
+              try:
+                  assert json.load(urllib.request.urlopen("http://127.0.0.1:8080/health",timeout=1))["status"] == "ok"
+                  break
+              except OSError:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit("Offline startup failed")'
+            docker rm -f "$container" >/dev/null
+            echo "Stage $stage clean offline startup passed"
+          done
+          cd kit
+          python -m harness check ../exposure --track exposure
+          python -m harness run --track exposure --repo ../exposure --all --mode isolated --out ../evidence
+          python - <<'PY'
+          import json,pathlib
+          root = pathlib.Path('../evidence')
+          data = json.loads((root/'summary.json').read_text())
+          assert data['mode'] == 'isolated'
+          for stage in '1234':
+              result = data['folders'][stage]
+              assert result['claimed'] and result['share'] == 1 and not result['overshoot'], stage
+              print('Verified stage', stage, 'with all earlier suites')
+          PY
