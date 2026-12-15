@@ -129,6 +129,10 @@ the specification rather than to the probe.
 - **Ambiguous dashboard rows.** "First 50 exposures in the chosen ecosystem" was resolved by
   row equality against the unfiltered API prefix rather than by inspecting the page's request
   URL; recorded rather than assumed.
+- **Phone-width dashboard.** The post-run UX pass found that the dashboard's row grid kept a
+  minimum content width of roughly 824 px, so a 390 px viewport scrolled sideways. The
+  operator made the row layout two-column below 720 px after the run closed; no API, state or
+  behaviour changed.
 
 ## Operator assistance (disclosed)
 
@@ -147,6 +151,10 @@ owner's role was limited to the logistics the organizer guide assigns to the hum
 The four stage folders on this branch retain the original seat output. A separate post-run layout change on the default branch is excluded here. On narrow screens the original dashboard may scroll horizontally.
 
 Post-run packaging includes the MIT license, updated documentation and the optional media checker and tests from Account Desk. The video uses ElevenLabs narration. These materials were prepared separately from the autonomous work. The original mandates, room export and usage report are unchanged.
+=======
+No service code was written or reviewed by the human or by the operator while the run was in
+progress. After the room closed, the operator made the dashboard's row layout responsive at
+phone widths and added the repository `LICENSE`; no service behaviour changed.
 
 ## Reusing this factory
 Point the Planner at a different problem: change the specification path and the result

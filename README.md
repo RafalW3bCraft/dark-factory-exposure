@@ -48,6 +48,17 @@ python3 -m venv .venv
 python -m pip install -r harness/requirements.txt
 python -m harness check ../exposure --track exposure
 python -m harness run --track exposure --repo ../exposure --all --mode isolated
+=======
+```sh
+# from a checkout of this repository at the judged commit
+git clone https://github.com/RafalW3bCraft/dark-factory-exposure.git exposure
+git -C exposure rev-parse HEAD        # compare with the recorded judged commit
+
+# offline layout/gate check
+python -m harness check exposure --track exposure
+
+# build and test every folder, exactly as judged (isolated network, no outbound)
+python -m harness run --track exposure --repo exposure --all --mode isolated
 ```
 
 The published checks are samples. Each folder should claim its stage, including the preceding suites. The probe for the next stage is expected to fail. The organizers determine the graded result.
@@ -59,3 +70,15 @@ The published checks are samples. Each folder should claim its stage, including 
 - The original dashboard may require horizontal scrolling on phones. The later layout changes on the default branch are excluded here.
 - The [MIT license](LICENSE), packaging notes and optional media checker were added outside the run. The two files in `tools/` were reused from Account Desk preparation at `b10e5d1`. They do not build or score the service. The walkthrough combines edited BAND footage, a labeled post-run demonstration and ElevenLabs narration.
 - Optional file checks require Node.js 22+, Poppler and FFmpeg. From this checkout run `node --test tools/media-check.test.mjs` and `node tools/media-check.mjs deck.pdf walkthrough.mp4` with the paths to your files.
+=======
+- `room.json` is the unchanged Band full-session download (`scope: full`) for the run that
+  produced these folders; it is the record that the code came out of the room.
+- `usage.json` was produced with `python -m harness usage <workspace>` and covers the three
+  seats only.
+- `FACTORY.md` records the measured cost, the defects the review caught, and what failed.
+- After the room closed, the operator made the dashboard's row layout responsive at phone
+  widths and added the repository's `LICENSE`; no service behaviour changed.
+
+## License
+
+[MIT](LICENSE).
