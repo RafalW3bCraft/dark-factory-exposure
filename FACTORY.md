@@ -93,9 +93,7 @@ Claude Code as `auto[1m]`); that routing served `deepseek-v4p1-flash-1017-ultraf
 requests and `glm-5p3-flash` for the rest, which is why both appear. The mandates name the
 dominant routed id. The operator's own session was excluded with `harness usage --exclude`.
 
-Wall clock: the four stages ran in one afternoon, from the first dispatch at 11:36 to the last
-stage's verification at 14:26 (UTC), including three fix rounds. The two longest single waits
-were the Builder's full-size quarter simulations, not review.
+The owner dispatched the task at 11:04:59 UTC. The first and last agent text messages in the export are at 11:36:26 and 14:24:51 UTC. The latter reports the four-folder isolated result. The usage report spans about 3 h 30 min across three seats, including work outside that messaging window. The team reported using included access with no separate charge. There were three fix rounds.
 
 ## How the factory catches bad work
 
@@ -150,6 +148,10 @@ owner's role was limited to the logistics the organizer guide assigns to the hum
 - Regenerated `usage.json` with `harness usage --exclude` so the operator's own session is not
   counted, and prepared this README/FACTORY revision from the room's recorded evidence.
 
+The four stage folders on this branch retain the original seat output. A separate post-run layout change on the default branch is excluded here. On narrow screens the original dashboard may scroll horizontally.
+
+Post-run packaging includes the MIT license, updated documentation and the optional media checker and tests from Account Desk. The video uses ElevenLabs narration. These materials were prepared separately from the autonomous work. The original mandates, room export and usage report are unchanged.
+=======
 No service code was written or reviewed by the human or by the operator while the run was in
 progress. After the room closed, the operator made the dashboard's row layout responsive at
 phone widths and added the repository `LICENSE`; no service behaviour changed.
